@@ -22,6 +22,17 @@ Open a new terminal or `source ~/.bashrc`, then run `cc` from anywhere.
 
 > Requires bash 4+ (associative arrays). Editor defaults to nano; falls back to `$EDITOR` or vi.
 
+## 2.1 UI language
+
+The interface defaults to **Chinese**; you can switch to **English** (single-language, no mixing):
+
+```bash
+cc lang zh    # Chinese (default)
+cc lang en    # English
+```
+
+The choice is persisted in `~/.codex-use/.lang` and survives new terminals. Override per session with `CC_LANG=en cc`.
+
 ## 3. Quick start
 
 ```
@@ -79,6 +90,7 @@ On first run it snapshots the currently active config into a `default` profile, 
 ```bash
 cc                    # interactive menu
 cc list               # list all
+cc lang zh|en         # set UI language (Chinese/English)
 cc codex kimi         # switch directly to codex/kimi
 cc claude default     # switch directly to claude/default
 cc help               # help

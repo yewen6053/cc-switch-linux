@@ -22,6 +22,17 @@ cd cc-switch-linux
 
 > 依赖：bash 4+（用到关联数组）。编辑器默认 nano，没有则退回 `$EDITOR` 或 vi。
 
+## 2.1 界面语言
+
+界面默认**中文**，也可切**英文**（纯单语，不混排）：
+
+```bash
+cc lang zh    # 中文 (默认)
+cc lang en    # English
+```
+
+设置记忆在 `~/.codex-use/.lang`，新开终端仍生效。临时覆盖可用环境变量：`CC_LANG=en cc`。
+
 ## 3. 快速上手
 
 ```
@@ -79,6 +90,7 @@ $ cc
 ```bash
 cc                    # 交互菜单
 cc list               # 列出全部
+cc lang zh|en         # 设置界面语言 (中文/英文)
 cc codex kimi         # 直接切到 codex/kimi
 cc claude default     # 直接切到 claude/default
 cc help               # 帮助

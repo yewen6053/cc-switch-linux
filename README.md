@@ -10,6 +10,7 @@ One-click switcher for **codex** and **claude** configs on Linux. A single bash 
 
 ### Features
 - Two-level menu: pick `codex` / `claude`, then the profile
+- **UI language switchable**: Chinese (default) or English — `cc lang en` / `cc lang zh`
 - Profiles show a **display name** (Unicode/Chinese OK) for easy recognition
 - Add / edit / delete / rename from the menu; a profile can hold **multiple files** (e.g. codex `config.toml` + `auth.json`, claude `settings.json` + `CLAUDE.md`)
 - Editor defaults to `nano` (respects `$EDITOR`)
@@ -25,15 +26,15 @@ source ~/.bashrc
 cc
 ```
 
-### Quick look
+### Quick look (Chinese UI, default — run `cc lang en` for English)
 ```
-═══════ 配置切换 / config switch ═══════
-  1) codex    (当前 / now: default)
-  2) claude   (当前 / now: default)
-  q) 退出 / quit
+═══════ 配置切换 ═══════
+  1) codex    (当前: default)
+  2) claude   (当前: default)
+  q) 退出
 > 1
 
-═══ codex 配置 / profiles ═══
+═══ codex 配置 ═══
   1) default        — OpenAI  ◀ 当前
   2) kimi           — Moonshot K2
   [数字]切换  n=新建  e=编辑  d=删除  r=改名  b=返回  q=退出
@@ -56,6 +57,7 @@ Linux 下 **codex** 与 **claude** 配置的一键切换器。一个 bash 脚本
 
 ### 特性
 - 两级菜单：先选 `codex` / `claude`，再选配置
+- **界面语言可切换**：默认中文，也可切英文 —— `cc lang zh` / `cc lang en`
 - 配置列表显示**全称**（支持中文），方便记忆
 - 菜单内增 / 删 / 改；一个 profile 可含**多个文件**（如 codex 的 `config.toml` + `auth.json`，claude 的 `settings.json` + `CLAUDE.md`）
 - 编辑器默认 `nano`（尊重 `$EDITOR`）
@@ -71,15 +73,15 @@ source ~/.bashrc
 cc
 ```
 
-### 示例
+### 示例（默认中文界面，`cc lang en` 切英文）
 ```
-═══════ 配置切换 / config switch ═══════
-  1) codex    (当前 / now: default)
-  2) claude   (当前 / now: default)
-  q) 退出 / quit
+═══════ 配置切换 ═══════
+  1) codex    (当前: default)
+  2) claude   (当前: default)
+  q) 退出
 > 1
 
-═══ codex 配置 / profiles ═══
+═══ codex 配置 ═══
   1) default        — OpenAI  ◀ 当前
   2) kimi           — Moonshot K2
   [数字]切换  n=新建  e=编辑  d=删除  r=改名  b=返回  q=退出
