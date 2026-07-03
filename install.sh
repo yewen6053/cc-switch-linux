@@ -4,23 +4,26 @@
 # install.sh  ——  Install cc-switch-linux
 #
 # 做两件事 / Does two things:
-#   1. 把 claude-codex 复制到 ~/claude-codex
-#      Copy claude-codex to ~/claude-codex
-#   2. 在 ~/.bashrc 追加别名 cc='~/claude-codex' (幂等, 重复运行安全)
-#      Append alias cc='~/claude-codex' to ~/.bashrc (idempotent)
+#   1. 把 claude-codex 复制到 ~/claude-codex (可用参数或 CC_BIN_DIR 改位置)
+#      Copy claude-codex to ~/claude-codex (override with arg or CC_BIN_DIR)
+#   2. 在 ~/.bashrc 追加别名 cc='<绝对路径>' (幂等, 重复运行安全)
+#      Append alias cc='<abs path>' to ~/.bashrc (idempotent)
 #
-# 用法 / Usage:  ./install.sh
+# 用法 / Usage:  ./install.sh [安装目录 / install dir]
 # 卸载 / Uninstall: 见 README.md
 # ==============================================================================
 set -euo pipefail
 
+# 安装目录: 命令行参数 > CC_BIN_DIR 环境变量 > $HOME
+# Install dir: CLI arg > CC_BIN_DIR env > $HOME
+INSTALL_DIR="${1:-${CC_BIN_DIR:-$HOME}}"
 # 脚本所在目录 (用于定位同目录下的 claude-codex)
 # Dir of this script (to locate the sibling claude-codex)
 DIR="$(cd "$(dirname "$0")" && pwd)"
 SCRIPT="$DIR/claude-codex"
-TARGET="$HOME/claude-codex"
+TARGET="$INSTALL_DIR/claude-codex"
 BASHRC="$HOME/.bashrc"
-MARK="alias cc='~/claude-codex'"
+MARK="alias cc='$TARGET'"
 
 [ -f "$SCRIPT" ] || { echo "✗ 找不到 / not found: $SCRIPT"; exit 1; }
 

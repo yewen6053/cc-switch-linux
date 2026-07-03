@@ -33,6 +33,35 @@ cc lang en    # English
 
 The choice is persisted in `~/.codex-use/.lang` and survives new terminals. Override per session with `CC_LANG=en cc`.
 
+## 2.2 Config directories (non-default locations)
+
+By default it reads/writes:
+
+- codex → `~/.codex`
+- claude → `~/.claude`
+- data → `~/.codex-use`
+
+If your codex / claude configs live elsewhere, the script **automatically respects** the official env vars `CODEX_HOME` and `CLAUDE_CONFIG_DIR`. You can also override explicitly (put in `~/.bashrc` to persist):
+
+| Var | Purpose | Default |
+|---|---|---|
+| `CC_CODEX_DIR` | codex config dir | `$CODEX_HOME` or `~/.codex` |
+| `CC_CLAUDE_DIR` | claude config dir | `$CLAUDE_CONFIG_DIR` or `~/.claude` |
+| `CC_DATA_DIR` | this tool's data dir | `~/.codex-use` |
+
+e.g. codex installed at `~/.config/codex`:
+```bash
+export CC_CODEX_DIR="$HOME/.config/codex"
+```
+
+Verify the resolved paths any time with `cc paths`:
+```bash
+$ cc paths
+data    : /home/you/.codex-use
+codex   : /home/you/.codex
+claude  : /home/you/.claude
+```
+
 ## 3. Quick start
 
 ```
@@ -90,6 +119,7 @@ On first run it snapshots the currently active config into a `default` profile, 
 ```bash
 cc                    # interactive menu
 cc list               # list all
+cc paths              # show resolved config directories
 cc lang zh|en         # set UI language (Chinese/English)
 cc codex kimi         # switch directly to codex/kimi
 cc claude default     # switch directly to claude/default
@@ -129,7 +159,7 @@ A profile can hold multiple files (`e` → `a add file`), e.g. manage `settings.
 - **`cc` triggers the C compiler**: the alias isn't loaded; ensure `alias cc='~/claude-codex'` is in `~/.bashrc` and sourced.
 - **Garbled title display**: a byte was lost during the original input (paste / IME switch). `cc` → tool → `r` rename → re-enter the title to fix.
 - **A stray `default` appears after rename**: a fixed bug; with the current version `bootstrap` no longer recreates `default` on rename.
-- **Switch has no effect**: check write permission on the target dir; verify `~/.codex/config.toml` (codex) / `~/.claude/settings.json` (claude) actually changed.
+- **Switch has no effect**: check write permission on the target dir; run `cc paths` to confirm the codex/claude dirs point where your configs actually live (set `CC_CODEX_DIR` / `CC_CLAUDE_DIR` if not default); verify `config.toml` (codex) / `settings.json` (claude) actually changed.
 - **Use a different editor**: `export EDITOR=vim` (or code/nvim …) then `cc`.
 
 ## 9. Uninstall

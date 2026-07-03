@@ -33,6 +33,35 @@ cc lang en    # English
 
 设置记忆在 `~/.codex-use/.lang`，新开终端仍生效。临时覆盖可用环境变量：`CC_LANG=en cc`。
 
+## 2.2 配置目录（适配非默认位置）
+
+默认认读取/写入：
+
+- codex → `~/.codex`
+- claude → `~/.claude`
+- 数据 → `~/.codex-use`
+
+如果你的 codex / claude 配置不在默认位置，脚本会**自动尊重**官方环境变量 `CODEX_HOME`、`CLAUDE_CONFIG_DIR`。也可用下列环境变量显式覆盖（写进 `~/.bashrc` 即可长期生效）：
+
+| 变量 | 作用 | 默认 |
+|---|---|---|
+| `CC_CODEX_DIR` | codex 配置目录 | `$CODEX_HOME` 或 `~/.codex` |
+| `CC_CLAUDE_DIR` | claude 配置目录 | `$CLAUDE_CONFIG_DIR` 或 `~/.claude` |
+| `CC_DATA_DIR` | 本工具数据目录 | `~/.codex-use` |
+
+例：codex 装在 `~/.config/codex`：
+```bash
+export CC_CODEX_DIR="$HOME/.config/codex"
+```
+
+用 `cc paths` 随时核对当前解析出的路径：
+```bash
+$ cc paths
+data    : /home/you/.codex-use
+codex   : /home/you/.codex
+claude  : /home/you/.claude
+```
+
 ## 3. 快速上手
 
 ```
@@ -90,6 +119,7 @@ $ cc
 ```bash
 cc                    # 交互菜单
 cc list               # 列出全部
+cc paths              # 显示当前解析出的配置目录
 cc lang zh|en         # 设置界面语言 (中文/英文)
 cc codex kimi         # 直接切到 codex/kimi
 cc claude default     # 直接切到 claude/default
@@ -129,7 +159,7 @@ cc help               # 帮助
 - **`cc` 触发了 C 编译器**：别名没生效，确认 `~/.bashrc` 里有 `alias cc='~/claude-codex'` 并已 source。
 - **全称显示乱码**：当初输入时丢字节（粘贴/输入法切换瞬间）。`cc` → 对应 tool → `r` 改名 → 新全称重新输入即可修复。
 - **改名后多出一个 default**：旧版本 bug，已修复；升级后 `bootstrap` 不再在改名时重建 default。
-- **切换没生效**：检查目标目录写权限；codex 看 `~/.codex/config.toml`，claude 看 `~/.claude/settings.json` 是否已更新。
+- **切换没生效**：检查目标目录写权限；用 `cc paths` 确认 codex/claude 目录是否指向你实际配置位置（不在默认位置就设 `CC_CODEX_DIR` / `CC_CLAUDE_DIR`）；codex 看 `config.toml`，claude 看 `settings.json` 是否已更新。
 - **想用别的编辑器**：`export EDITOR=vim`（或 code/nvim 等）后再 `cc`。
 
 ## 9. 卸载

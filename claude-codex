@@ -34,9 +34,18 @@
 set -uo pipefail
 
 # ---- 全局路径与配置 / Global paths & config ----
-DATA="$HOME/.codex-use"
-
-declare -A TOOL_DIR=( [codex]="$HOME/.codex" [claude]="$HOME/.claude" )
+# 路径可被环境变量覆盖 (适配不同安装位置):
+# Paths overridable via env (adapt to non-default install locations):
+#   CC_DATA_DIR   数据目录      (默认 ~/.codex-use)        / data dir
+#   CC_CODEX_DIR  codex 配置目录 (默认 $CODEX_HOME 或 ~/.codex)
+#   CC_CLAUDE_DIR claude 配置目录(默认 $CLAUDE_CONFIG_DIR 或 ~/.claude)
+# 自动尊重 codex / claude 官方环境变量 CODEX_HOME / CLAUDE_CONFIG_DIR。
+# Respects the official CODEX_HOME / CLAUDE_CONFIG_DIR automatically.
+DATA="${CC_DATA_DIR:-$HOME/.codex-use}"
+declare -A TOOL_DIR=(
+  [codex]="${CC_CODEX_DIR:-${CODEX_HOME:-$HOME/.codex}}"
+  [claude]="${CC_CLAUDE_DIR:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}}"
+)
 declare -A TOOL_FILES=(
   [codex]="config.toml auth.json"
   [claude]="settings.json settings.local.json keybindings.json CLAUDE.md"
@@ -324,6 +333,14 @@ cmd_lang() { local l="${1:-}"
     *) err "$(L lang_bad)"; return 1 ;; esac
 }
 
+# ---- 显示当前解析出的路径 / Show resolved paths ----
+cmd_paths() {
+  echo "data    : $DATA"
+  echo "codex   : ${TOOL_DIR[codex]}"
+  echo "claude  : ${TOOL_DIR[claude]}"
+  echo "(可用环境变量覆盖 / override via: CC_DATA_DIR / CC_CODEX_DIR / CC_CLAUDE_DIR)"
+}
+
 # ---- 入口 / Entry ----
 main() {
   mkdir -p "$DATA"
@@ -332,6 +349,7 @@ main() {
   case "${1:-}" in
     "") menu_top ;;
     list|-l) cmd_list ;;
+    paths) cmd_paths ;;
     lang) shift; cmd_lang "${1:-}" ;;
     -h|--help|help) sed -n '2,22p' "$0" | sed 's/^# \{0,1\}//' ;;
     *)
