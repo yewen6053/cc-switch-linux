@@ -1,0 +1,15 @@
+# 编辑器临时文件 / editor temp files
+*.swp
+*.swo
+*~
+.*.swp
+.*.swo
+
+# 本地配置数据 (含密钥, 绝不提交) / local config data (contains secrets, never commit)
+.codex-use/
+.codex/
+.claude/
+
+# 系统垃圾 / OS junk
+.DS_Store
+Thumbs.db
